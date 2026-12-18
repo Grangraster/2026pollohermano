@@ -665,10 +665,38 @@ span{
 }
 
 
+.parentdiv{
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.parentdiv2{
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#defaulted{
+    display: flex;
+    flex-direction: column;
+    
+    align-items: center;
+    justify-content: center;
+    font: 16px;
+    color: yellow;
+    background-color: rgb(56, 56, 45);
+}
 
 
 
-
+.classbutton{
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+}
 
 
 

@@ -1,4 +1,5 @@
 console.log("real");
+
 var hamburgbutton=document.querySelector(".dropbox")
 
 var hamburgdropdown=document.querySelector(".dropdown");
@@ -66,6 +67,7 @@ form.addEventListener("submit", (x) => {
     }, 10000);
     
     
+    //form.submit()
     };
 
     
@@ -73,6 +75,7 @@ form.addEventListener("submit", (x) => {
 });
 
 
+//Menu.html
 let participants = [{
   id: 0,
   Name: "- deme",
@@ -141,9 +144,172 @@ function reviewrotate(){
     }
 }
 
+if(reviewphoto && reviewtext){
+
 reviewrotate()
 
 setInterval(reviewrotate, 7000);
 
+}
+
+
+
+
+//location.html
+let childbutton=document.querySelector(".childbutton")
+let parentdiv=document.querySelector(".parentdiv")
+
+let emptydiv=document.getElementById("defaulted")
+
+childbutton.addEventListener("click", ()=>{
+    console.log("child clicked")
+})
+
+parentdiv.addEventListener("click", ()=>{
+    console.log("parent clicked")
+
+    let text=document.createElement("p");
+    text.textContent="parent clicked";
+
+      emptydiv.append(text)
+    
+})
+
+
+
+let childbutton2=document.querySelector(".childbutton2")
+let parentdiv2=document.querySelector(".parentdiv2")
+
+
+
+childbutton2.addEventListener("click", ()=>{
+    console.log("child clicked")
+}, true)
+
+parentdiv2.addEventListener("click", ()=>{
+    console.log("parent clicked")
+
+    emptydiv.innerHTML=""
+    
+}, true)
+
+
+
+
+
+
+let numbers1=[2,4,6]
+
+let numbers2=[...numbers1,76,62,12]
+console.log(numbers2);
+
+
+let mappednumbers2=numbers2.map(x =>x /2)
+console.log(mappednumbers2);
+
+
+let filterednumbers2=numbers2.filter(x =>x % 4 ==0)
+console.log(filterednumbers2);
+
+numbers1.forEach((x)=>{
+  console.log(x)
+})
+
+//classes OOB
+
+
+
+class Moyai{
+    
+    #name
+    #color
+
+    constructor(name, color){
+       this.#name=name
+       this.#color=color
+      
+
+    }
+
+   display(){
+    console.log("Moyai Name:"+this.#name)
+    console.log("Moyai Color: "+this.#color)
+    
+   }
+
+   sound(){
+      this.#hiddensound()
+   }
+
+   thisname(){
+    return this.name
+   }
+
+   getcolor(){
+    return this.color
+   }
+
+   #hiddensound(){
+    console.log(`${this.#name} sound`)
+    
+   }
+
+}
+
+class Moyai2 extends Moyai{
+
+  constructor(name, color){
+   super(name,color)  
+  }
+
+  sound(){
+    console.log("second moyai sound overriden")
+  }
+
+
+}
+
+document.querySelector(".classexample").addEventListener("click", ()=>{
+let moy=new Moyai("moya", "red")
+
+moy.display()
+moy.sound()
+
+
+let moy2 =new Moyai2("moya2", "green")
+
+moy2.display()
+moy2.sound()
+
+})
+
+
+//promise
+let button=document.querySelector(".gamble").addEventListener("click", ()=>{
+  let number=Math.floor((Math.random()*10) +1)
+  
+
+  let gamblePromise = new Promise((succeed,fail)=>{
+  if(number===7){
+    succeed("lucky number 7")
+
+  }else{
+    fail("you lost")
+  }
+  }
+  )
+
+  gamblePromise.then((result)=>console.log(result)).catch((error)=>console.log(error))
+ 
+
+})
+
+ 
+export function fetcher(){
+fetch("https://fakestoreapi.com/products")
+.then(response=>response.json())
+.then(data=>console.log(data))
+.catch(error=>console.log(error))
+}
 
 

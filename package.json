@@ -1,0 +1,17 @@
+{
+  "name": "2026pollohermano-main",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "format": "prettier --write \"**/*.ts\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "prettier": "^3.10.3",
+    "typescript": "^7.0.2"
+  }
+}
