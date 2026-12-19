@@ -39,10 +39,16 @@ let caterpillar : real={
 let input= document.querySelector<HTMLInputElement>("#field")
 let savebutton=document.querySelector(".save")
 
+
+
 savebutton?.addEventListener("click", ()=>{
-    document.cookie="username="+input?.value
+    document.cookie="username="+input?.value+"; path=/"
 })
+
+
+
 
 if(input){
     input.value =document.cookie.split("=")[1] || ""
 }
+
